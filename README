@@ -1,0 +1,34 @@
+# 💰 Personal Finance Manager API
+
+Esta es una API REST robusta construida con **Java** y **Spring Boot** para la gestión de finanzas personales. Permite a los usuarios registrar ingresos, egresos y actualizar los saldos de sus cuentas en tiempo real utilizando lógica de negocio automatizada.
+
+## 🛠️ Tecnologías Utilizadas
+
+* **Java 17 / 19**
+* **Spring Boot 3.x** (Spring Web, Spring Data JPA) la version mas actual que exista de esta
+* **MySQL Community Edition** (Persistencia relacional) por comodidad solamente
+* **Lombok** (Reducción de código repetitivo)
+* **Thunder Client / Postman** (Pruebas de endpoints) yo use la extension de Thunder Client
+
+## 🏗️ Arquitectura del Proyecto
+
+El proyecto sigue una arquitectura en capas limpia y desacoplada:
+* **Model:** Entidades JPA (`User`, `Account`, `Transaction`, `Category`) con mapeo relacional.
+* **Repository:** Interfaces que extienden de `JpaRepository` usando Query Methods.
+* **Service:** Capa de lógica de negocio con control de transacciones (`@Transactional`) y validación de reglas (ej. control de saldo insuficiente).
+* **Controller:** Endpoints REST que exponen la funcionalidad mediante formato JSON.
+
+## 🚀 Cómo Ejecutar el Proyecto Localmente
+
+### 1. Prerrequisitos
+* Tener instalado **MySQL Server** y crear una base de datos llamada `finance_db`.
+* Contar con Java 17 o superior y Maven.
+
+### 2. Variables de Entorno
+Para proteger las credenciales, el archivo `application.properties` requiere las siguientes variables configuradas en tu IDE o sistema:
+* `DB_USERNAME`: Tu usuario de MySQL (por defecto `root`).
+* `DB_PASSWORD`: Tu contraseña local de MySQL.
+
+### 3. Endpoints Principales
+* `POST /api/transactions?accountId=1&categoryId=1` - Registra un nuevo ingreso o gasto (Valida saldo).
+* `GET /api/transactions/account/{id}` - Obtiene el historial ordenado por fecha de una cuenta.
